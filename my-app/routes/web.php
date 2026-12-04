@@ -37,8 +37,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
+
     Route::resource('courses', CourseController::class);
+
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
 
     Route::resource('students', StudentController::class);
 
 });
+
